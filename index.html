@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalStoreHub - Layanan Digital Terpercaya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+            opacity: 0;
+            animation: bodyFadeIn 1s ease-out forwards;
+        }
+
+        @keyframes bodyFadeIn {
+            to { opacity: 1; }
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .loading-content {
+            text-align: center;
+            transform: translateY(-50px);
+            opacity: 0;
+            animation: loadingContentIn 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes loadingContentIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1.2s cubic-bezier(0.5, 0.1, 0.5, 1) infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(-30px);
+            animation: headerSlideIn 0.8s ease-out 1s forwards;
+        }
+
+        @keyframes headerSlideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+            opacity: 0;
+            transform: scale(0.8) rotate(-10deg);
+            animation: logoPopIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s forwards;
+        }
+
+        @keyframes logoPopIn {
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: brandNameSlideIn 0.8s ease-out 1.4s forwards;
+        }
+
+        @keyframes brandNameSlideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 60px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            animation: heroReveal 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 1.6s forwards;
+        }
+
+        @keyframes heroReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroTextIn 0.8s ease-out 2s forwards;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: heroTextIn 0.8s ease-out 2.2s forwards;
+        }
+
+        @keyframes heroTextIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+        }
+
+        .service-card:nth-child(1) {
+            animation: cardReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 2.4s forwards;
+        }
+
+        .service-card:nth-child(2) {
+            animation: cardReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 2.6s forwards;
+        }
+
+        .service-card:nth-child(3) {
+            animation: cardReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 2.8s forwards;
+        }
+
+        @keyframes cardReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: inline-block;
+            transform: scale(0);
+            animation: iconPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 3s forwards;
+        }
+
+        @keyframes iconPopIn {
+            to { transform: scale(1); }
+        }
+
+        .service-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 3.2s forwards;
+        }
+
+        .service-price {
+            font-size: 2rem;
+            color: #764ba2;
+            font-weight: 700;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 3.4s forwards;
+        }
+
+        .service-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 3.6s forwards;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .benefits-list li {
+            padding: 8px 0;
+            color: #555;
+            position: relative;
+            padding-left: 25px;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .benefits-list li:nth-child(1) { animation: listItemIn 0.6s ease-out 3.8s forwards; }
+        .benefits-list li:nth-child(2) { animation: listItemIn 0.6s ease-out 4.0s forwards; }
+        .benefits-list li:nth-child(3) { animation: listItemIn 0.6s ease-out 4.2s forwards; }
+        .benefits-list li:nth-child(4) { animation: listItemIn 0.6s ease-out 4.4s forwards; }
+        .benefits-list li:nth-child(5) { animation: listItemIn 0.6s ease-out 4.6s forwards; }
+        .benefits-list li:nth-child(6) { animation: listItemIn 0.6s ease-out 4.8s forwards; }
+
+        @keyframes listItemIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .chat-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: buttonReveal 0.8s ease-out 5s forwards;
+        }
+
+        @keyframes buttonReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .chat-button i {
+            margin-right: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+            background: rgba(0,0,0,0.1);
+            border-radius: 20px;
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 5.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+            display: inline-block;
+            transform: scale(0);
+        }
+
+        .social-links a:nth-child(1) { animation: socialIconPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 6s forwards; }
+        .social-links a:nth-child(2) { animation: socialIconPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 6.2s forwards; }
+        .social-links a:nth-child(3) { animation: socialIconPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 6.4s forwards; }
+
+        @keyframes socialIconPop {
+            to { transform: scale(1); }
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .brand-name {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loader"></div>
+            <div class="loading-text">Loading Joenza Store</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c6b440af-32aa-4826-a636-431be88d0df8.png" alt="Joenza Store logo dengan desain modern gradient ungu dan biru, simbol shopping bag dengan icon digital" class="logo">
+                <h1 class="brand-name">Joenza Store</h1>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Joenza Store</h1>
+            <p>Dapatkan berbagai layanan digital berkualitas dengan harga terjangkau dan pelayanan terbaik</p>
+        </section>
+
+        <div class="services-grid">
+            <!-- Layanan Top Up -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h2 class="service-title">Top Up Game</h2>
+                <div class="service-price">Mulai dari Rp 5.000</div>
+                <p class="service-description">
+                    Top up cepat dan aman untuk berbagai game populer. Proses instan setelah pembayaran.
+                </p>
+                <ul class="benefits-list">
+                    <li>Proses cepat dan instan</li>
+                    <li>Support semua game populer</li>
+                    <li>Harga kompetitif</li>
+                    <li>Garansi 100% aman</li>
+                    <li>Customer service 24/7</li>
+                </ul>
+                <a href="https://t.me/Joen_Barco" class="chat-button" target="_blank">
+                    <i class="fab fa-telegram"></i> Chat untuk Top Up
+                </a>
+            </div>
+
+            <!-- Layanan Freelance -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-pencil-alt"></i>
+                </div>
+                <h2 class="service-title">Jasa Freelance</h2>
+                <div class="service-price">Rp 20.000</div>
+                <p class="service-description">
+                    Layanan freelance berbagai kebutuhan digital dengan kualitas terjamin.
+                </p>
+                <ul class="benefits-list">
+                    <li>Pengerjaan cepat dan profesional</li>
+                    <li>Revisi sampai puas</li>
+                    <li>Berbagai jenis layanan tersedia</li>
+                    <li>Support konsultasi gratis</li>
+                    <li>Hasil sesuai ekspektasi</li>
+                </ul>
+                <a href="https://t.me/Joen_Barco" class="chat-button" target="_blank">
+                    <i class="fab fa-telegram"></i> Pesan Sekarang
+                </a>
+            </div>
+
+            <!-- Layanan Website -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h2 class="service-title">Jasa Pembuatan Website</h2>
+                <div class="service-price">Rp 300.000</div>
+                <p class="service-description">
+                    Website profesional dengan desain modern dan responsive untuk bisnis Anda.
+                </p>
+                <ul class="benefits-list">
+                    <li>Design modern dan responsive</li>
+                    <li>Optimized untuk SEO</li>
+                    <li>Free domain & hosting 1 tahun</li>
+                    <li>Support maintenance</li>
+                    <li>Training penggunaan website</li>
+                    <li>Garansi revisi unlimited</li>
+                </ul>
+                <a href="https://t.me/Joen_Barco" class="chat-button" target="_blank">
+                    <i class="fab fa-telegram"></i> Konsultasi Website
+                </a>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Joenza Store. All rights reserved.</p>
+            <p>Layanan digital terpercaya dengan kualitas terbaik</p>
+            <div class="social-links">
+                <a href="https://t.me/Joen_Barco" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Animasi loading screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const loadingScreen = document.querySelector('.loading-screen');
+                loadingScreen.style.opacity = '0';
+                loadingScreen.style.transform = 'scale(1.1)';
+                
+                setTimeout(function() {
+                    loadingScreen.style.display = 'none';
+                    // Aktifkan animasi scroll reveal setelah loading selesai
+                    enableScrollAnimations();
+                }, 800);
+            }, 2000);
+        });
+
+        function enableScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0) scale(1)';
+                    }
+                });
+            }, observerOptions);
+
+            // Watch for elements that might come into view later
+            const animatedElements = document.querySelectorAll('.service-card, .service-icon, .service-title, .service-price, .service-description, .benefits-list li, .chat-button');
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Hover effects untuk service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
+
